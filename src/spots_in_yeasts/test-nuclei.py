@@ -1,14 +1,17 @@
-from skimage.filters import threshold_otsu
-from skimage.measure import label as connected_compos_labeling
-from skimage.measure import regionprops
 import numpy as np
-from skimage.segmentation import find_boundaries, clear_border
-from scipy.ndimage import binary_erosion, binary_dilation
+from skimage.filters import threshold_otsu
+from skimage.measure import (
+    label as connected_compos_labeling,
+    regionprops
+)
+from skimage.segmentation import clear_border
+from scipy.ndimage import (
+    binary_erosion, 
+    binary_dilation
+)
 from termcolor import colored
-import sys
-import matplotlib.pyplot as plt
-from skimage.io import imshow, imsave
-from matplotlib.colors import ListedColormap
+from random import randint
+
 
 _coordinates = {
     (-1, -1),
@@ -64,9 +67,9 @@ def fill_holes(image):
 
 def generate_random_color(alpha=1.0):
     """Generates a random color expressed as its hexadecimal notation."""
-    r = randrange(0, 256)
-    g = randrange(0, 256)
-    b = randrange(0, 256)
+    r = randint(0, 256)
+    g = randint(0, 256)
+    b = randint(0, 256)
     a = int(255 * alpha) if (alpha >= 0.0 and alpha <= 1.0) else 255
     return "#{:02x}{:02x}{:02x}{:02x}".format(r, g, b, a)
 
@@ -199,18 +202,12 @@ class YeastsPartitionGraph(object):
         new_nuclei = vfunc(old_nuclei)
         old_nuclei[:] = new_nuclei.astype(np.int32)
 
-    def show(self):
-        from pprint import pprint
-
-        pprint(self.graph, stream=out_descr)
-
     # mode in {'partition', 'bound_to'}
     def draw_graph(
         self, width_pixels, height_pixels, mode="partition", path=None
     ):
         import networkx as nx
         import matplotlib.pyplot as plt
-        from skimage.io import imshow, imsave
 
         plt.clf()
         plt.close()
@@ -268,8 +265,9 @@ class YeastsPartitionGraph(object):
         height_inches = height_pixels / dpi
 
         # Créer la figure avec la taille spécifiée
-        fig = plt.figure(figsize=(width_inches, height_inches), dpi=dpi)
+        plt.figure(figsize=(width_inches, height_inches), dpi=dpi)
 
+        labels = None
         if mode == "partition":
             labels = {i: i for i in self.graph.keys()}
         elif mode == "bound_to":

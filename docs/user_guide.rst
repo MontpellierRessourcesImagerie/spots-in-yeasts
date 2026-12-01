@@ -27,7 +27,7 @@ Quick start: A user guide
 3. Before starting 
 ------------------------------------------
 
-:code:`Spots in yeasts` expects a very precise file as its input:
+:code:`Spot in yeasts` expects a very precise file as its input:
 
 * The file must be a TIFF (no .czi, .nd, ...)
 * Both channels must be packed in this TIFF.

@@ -3,7 +3,7 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-Welcome to Spots in yeasts's documentation!
+Welcome to Spots in yeast's documentation!
 ===========================================
 
 .. toctree::
